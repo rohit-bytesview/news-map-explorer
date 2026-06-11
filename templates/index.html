@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News Map Explorer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>News Map Explorer</h1>
+    <p class="sub">Click a country to load its latest headlines. News from
+      <a href="https://newsdata.io" target="_blank" rel="noopener">newsdata.io</a>.</p>
+    <form id="search-form">
+      <input id="search" type="search" placeholder="Filter headlines by keyword (optional)">
+      <button type="submit">Search</button>
+    </form>
+  </header>
+
+  <main>
+    <section id="map-wrap">
+      <svg id="map" viewBox="0 0 960 500" preserveAspectRatio="xMidYMid meet"
+           role="img" aria-label="World map"></svg>
+    </section>
+
+    <aside id="panel">
+      <h2 id="panel-title">Latest world headlines</h2>
+      <div id="sentiment"></div>
+      <div id="articles"></div>
+      <button id="more" hidden>Load more</button>
+    </aside>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+  <script src="{{ url_for('static', filename='iso.js') }}"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
